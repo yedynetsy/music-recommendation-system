@@ -57,11 +57,13 @@ docker compose --env-file .env.compose run --rm api python -m scripts.create_sta
 
 ## Verify
 
-The integration checks have passed locally with PostgreSQL 14.20 and Python
-3.10. The Compose configuration has passed `docker compose config --quiet`.
-The Docker image build and the PostgreSQL 17 container run have not yet been
-verified: Docker Desktop was running but its daemon did not answer requests
-on the development machine. Run the commands below once the engine is ready.
+The Compose image and services were verified with PostgreSQL 17, Python 3.12,
+and Docker Engine 29.9.1. The Alembic schema check passed, and all 85 tests
+passed in the test container, including the PostgreSQL integration checks.
+Importing the local sample added 254,730 tracks. A live API check registered
+a user, received 10 popularity recommendations, recorded a listen, and then
+received 10 ALS recommendations. These checks verify the local Compose path;
+they do not establish recommendation quality or production scalability.
 
 ```sh
 docker compose --env-file .env.compose config --quiet
